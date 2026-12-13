@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise and heart quiz</title>
+<meta name="claude:search" content="A five-question quiz on exercise and coronary artery disease, with a live score that updates as each answer is chosen. Each answer shows a short explanation, and each question carries a different heart tip. Dark navy and teal design with a heartbeat-line progress strip, in English and Bengali. Like a health awareness trivia game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday health awareness, warm and clear, made for a phone forwarded on WhatsApp
+   IDEA a heart monitor strip: each answer adds a beat to the trace
+   PICTURE ECG line with five beats that light teal (right) or coral (wrong), score large beside it
+   COLOUR navy #0B1B33 ground in both themes, teal #2DD4BF accent, coral #FF7A6B for wrong, soft white ink
+   TYPE Montserrat 800 + 500; Noto Serif Bengali for Bangla
+   LAYOUT one column up to 680px: top bar, monitor strip, question card, footer; same order on a phone */
+:root{color-scheme:dark;--bg:#0B1B33;--card:#132845;--line:#2A4366;--ink:#F3F7FB;--soft:#B7C4D6;--teal:#2DD4BF;--coral:#FF7A6B}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+body.bn{font-family:"Noto Serif Bengali",Montserrat,serif}
+.wrap{max-width:680px;margin:0 auto;padding:18px max(16px,4vw) 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px;color:var(--soft)}
+.brand b{color:var(--ink)}
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:inherit;font-size:14px;font-weight:700;color:var(--soft);background:none;border:0;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.lang .b{font-family:"Noto Serif Bengali",serif}
+h1{font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.02em;margin:18px 0 6px;text-wrap:balance}
+.bn h1{letter-spacing:0;line-height:1.3}
+.sub{color:var(--soft);margin:0 0 16px}
+.mon{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;background:#08152A;border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.fig{position:relative;height:96px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.score{text-align:center;padding-left:14px;border-left:1px solid var(--line)}
+.score .n{font-weight:800;font-size:clamp(40px,10vw,56px);line-height:1;color:var(--teal);font-variant-numeric:tabular-nums;font-family:Montserrat,sans-serif}
+.score .n small{font-size:.45em;color:var(--soft)}
+.score .l{font-size:13px;color:var(--soft);font-weight:600}
+.pop{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.18)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,26px);margin-top:16px}
+.qn{font-size:14px;font-weight:700;color:var(--teal);margin:0 0 6px}
+.q{font-weight:700;font-size:clamp(20px,4.6vw,24px);line-height:1.3;margin:0 0 16px;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:#0E2240;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt:focus-visible,.btn:focus-visible,.lang button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opt .k{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:var(--bg);font-weight:800;font-family:Montserrat,sans-serif;font-size:15px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,#0E2240)}
+.opt.no{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 16%,#0E2240)}
+.opt.no .k{background:var(--coral)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px;background:#0A1D38;border:1px solid var(--line)}
+.fb h3{margin:0 0 4px;font-size:17px}
+.fb.ok h3{color:var(--teal)}
+.fb.no h3{color:var(--coral)}
+.fb p{margin:0;color:var(--ink)}
+.fb .src{font-size:13px;color:var(--soft);margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-size:16px;font-weight:700;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;border:1.5px solid var(--teal);background:var(--teal);color:var(--bg)}
+.btn.ghost{background:none;color:var(--teal)}
+.end{text-align:center}
+.big{font-weight:800;font-size:clamp(56px,16vw,88px);line-height:1;color:var(--teal);font-family:Montserrat,sans-serif;margin:6px 0}
+.end .msg{font-size:18px;font-weight:600;margin:6px 0 14px;text-wrap:balance}
+.end .row{justify-content:center}
+.recap{list-style:none;padding:0;margin:16px 0 0;text-align:left;display:grid;gap:8px}
+.recap li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft)}
+.recap li span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--bg);margin-top:2px;font-family:Montserrat,sans-serif}
+.note{white-space:pre-line;font-size:14px;color:var(--soft);margin-top:12px}
+.emg{margin-top:16px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--teal);background:#0A1D38;font-weight:600;font-size:15px}
+.emg b{color:var(--teal)}
+.foot{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.foot img{width:60px;height:60px;border-radius:50%;border:3px solid var(--teal);object-fit:cover;flex:none}
+.foot b{display:block;font-size:17px;font-family:Montserrat,sans-serif}
+.foot span{font-size:14px;color:var(--soft);font-family:Montserrat,sans-serif}
+.disc{font-size:13px;color:var(--soft);margin-top:14px}
+.disc a{color:var(--teal)}
+@media(max-width:420px){.mon{grid-template-columns:minmax(0,1fr)}.score{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;display:flex;align-items:baseline;justify-content:center;gap:10px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.opt{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="../index.html" style="text-decoration:none"><b>Hiyaa Heart Foundation</b> · Heart quiz</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" aria-pressed="true">English</button>
+      <button id="lang-bn" class="b" aria-pressed="false">বাংলা</button>
+    </div>
+  </div>
+  <h1 id="title">Exercise and your heart arteries</h1>
+  <p class="sub" id="sub">5 questions. Your score updates as you go.</p>
+  <div class="mon">
+    <div class="fig" id="fig" aria-hidden="true"><svg id="ecg"></svg></div>
+    <div class="score" aria-live="polite"><div class="n" id="score">0<small>/5</small></div><div class="l" id="scoreL">Score</div></div>
+  </div>
+  <div class="card" id="card"></div>
+  <div class="emg" id="emg"></div>
+  <div class="foot">
+    <img alt="Dr Sandip Sardar" src="data:image/jpeg;base64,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">
+    <div><b>Dr Sandip Sardar</b><span>Cardiac Surgeon · Manipal Hospitals, Mukundapur</span></div>
+  </div>
+  <p class="disc"><span id="disc">For awareness only. Not medical advice.</span> <a href="https://whatsapp.com/channel/0029VbETI0JEgGfJfj5eqq2J" id="chan">Follow the channel</a></p>
+</div>
+<script>
+{
+const CH='https://whatsapp.com/channel/0029VbETI0JEgGfJfj5eqq2J';
+const T={
+en:{title:'Exercise and your heart arteries',sub:'5 questions. Your score updates as you go.',score:'Score',qn:(i)=>`Question ${i} of 5`,
+ok:'Correct!',no:'Not quite.',next:'Next question',see:'See my score',again:'Play again',copy:'Copy and share',copied:'Copied! Paste it in your family group.',copyFail:'Select and copy the text above.',
+tipH:'Heart tip:',tips:['New to exercise? Start with 10 minutes a day and build up slowly over a few weeks.','Warm up for 5 minutes before and cool down for 5 minutes after. Your heart likes gradual changes.','Have heart disease, diabetes or high blood pressure? Ask your doctor before starting a new exercise plan.','Avoid hard exercise right after a heavy meal or in extreme heat, and drink enough water.','Add muscle-strengthening exercise on 2 or more days a week, as WHO advises.','Sit less. Get up and move for a few minutes every hour.'],disc:'For awareness only. Not medical advice.',chan:'Follow the channel',
+msgs:['Good start. Every step counts, so take the quiz again!','Good start. Every step counts, so take the quiz again!','Not bad! Read the answers and try again.','Well done! You know the basics.','Great score! Share it with your family.','Full marks! Now help your family score 5 too.'],
+endH:'Your score',share:(s)=>`I scored ${s}/5 on Dr Sandip Sardar's exercise and heart quiz. Can you beat me?\n\nFollow Heart Talk with Dr Sandip Sardar on WhatsApp: ${CH}\n\nPlease forward to your family group.\nFor awareness only. Not medical advice.`,
+qs:[
+{q:'WHO advises adults to do at least how much moderate exercise, like brisk walking, every week?',o:['60 minutes','150 minutes','300 minutes','600 minutes'],a:1,
+e:'At least 150 minutes a week of moderate activity (about 30 minutes on 5 days), or 75 minutes of vigorous activity. Going up to 300 minutes gives extra benefit.',s:'WHO physical activity guidelines, 2020'},
+{q:'On a brisk walk, how can you tell you are at a moderate pace?',o:['You can sing a song easily','You can talk, but not sing','You are too breathless to say a word','Your heart rate stays as it is at rest'],a:1,
+e:'This is the "talk test". Breathing faster but still able to speak in sentences means moderate effort. If you cannot speak at all, slow down.',s:'Talk test used in WHO and CDC guidance'},
+{q:'Which of these during exercise means stop at once and get medical help?',o:['Faster breathing that settles when you slow down','Sweating and feeling warm','Chest pressure or tightness that may spread to the arm, jaw or back','Sore leg muscles the next day'],a:2,
+e:'Chest pain, pressure or tightness on exertion can be a warning sign of coronary artery disease or a heart attack. Stop, sit down and call an ambulance. Do not drive yourself to hospital.',s:'Standard heart attack warning signs'},
+{q:'A busy day. Which of these counts towards your weekly exercise target?',o:['Only sessions of 30 minutes or more','Only workouts done in a gym','Any brisk activity, even short bouts like climbing stairs','Only exercise done early in the morning'],a:2,
+e:'WHO says every move counts. Short bouts add up, so three 10-minute brisk walks count just like one 30-minute walk. Cutting down long sitting time also helps.',s:'WHO physical activity guidelines, 2020'},
+{q:'After a heart attack, angioplasty or bypass surgery, what is usually advised about exercise?',o:['Avoid exercise for the rest of your life','Join a supervised cardiac rehabilitation programme, as your doctor advises','Start heavy weight training straight away','Wait at least two years before walking'],a:1,
+e:'Cardiac rehab combines supervised exercise, diet advice and support. In studies it lowers the chance of another heart attack and of going back to hospital, and helps most patients return to normal life. Not everyone starts at the same pace, so your heart team sets the plan.',s:'Cochrane review of cardiac rehabilitation, 2021'}
+]},
+bn:{title:'ব্যায়াম ও আপনার হৃদয়ের ধমনী',sub:'৫টি প্রশ্ন। উত্তর দিতে দিতেই স্কোর বাড়বে।',score:'স্কোর',qn:(i)=>`প্রশ্ন ${bd(i)} / ৫`,
+ok:'ঠিক উত্তর!',no:'হল না।',next:'পরের প্রশ্ন',see:'আমার স্কোর দেখুন',again:'আবার খেলুন',copy:'কপি করে শেয়ার করুন',copied:'কপি হয়েছে! পরিবারের গ্রুপে পেস্ট করুন।',copyFail:'উপরের লেখাটি সিলেক্ট করে কপি করুন।',
+tipH:'হার্ট টিপ:',tips:['নতুন শুরু করছেন? দিনে ১০ মিনিট দিয়ে শুরু করুন, কয়েক সপ্তাহে ধীরে ধীরে বাড়ান।','ব্যায়ামের আগে ৫ মিনিট ওয়ার্ম-আপ আর পরে ৫ মিনিট কুল-ডাউন করুন। হার্ট ধীরে ধীরে পরিবর্তন পছন্দ করে।','হার্টের অসুখ, ডায়াবেটিস বা উচ্চ রক্তচাপ থাকলে নতুন ব্যায়াম শুরুর আগে ডাক্তারের পরামর্শ নিন।','ভারী খাবারের ঠিক পরে বা প্রচণ্ড গরমে কঠিন ব্যায়াম করবেন না, আর পর্যাপ্ত জল খান।','সপ্তাহে অন্তত ২ দিন পেশি শক্ত করার ব্যায়াম যোগ করুন, WHO-র পরামর্শ মতো।','কম বসুন। প্রতি ঘণ্টায় কয়েক মিনিট উঠে হাঁটাচলা করুন।'],disc:'শুধুমাত্র সচেতনতার জন্য। চিকিৎসা পরামর্শ নয়।',chan:'চ্যানেলটি ফলো করুন',
+msgs:['শুরু হল। প্রতিটি পদক্ষেপই গুরুত্বপূর্ণ, আবার চেষ্টা করুন!','শুরু হল। প্রতিটি পদক্ষেপই গুরুত্বপূর্ণ, আবার চেষ্টা করুন!','মন্দ নয়! উত্তরগুলো পড়ে আবার চেষ্টা করুন।','খুব ভালো! আপনি মূল কথাগুলো জানেন।','দারুণ স্কোর! পরিবারের সঙ্গে শেয়ার করুন।','পুরো নম্বর! এবার পরিবারের সবাইকেও ৫ পেতে সাহায্য করুন।'],
+endH:'আপনার স্কোর',share:(s)=>`ডাঃ সন্দীপ সরদারের ব্যায়াম ও হার্ট কুইজে আমি ৫-এর মধ্যে ${bd(s)} পেয়েছি। আপনি কত পাবেন?\n\nWhatsApp-এ Heart Talk with Dr Sandip Sardar ফলো করুন: ${CH}\n\nপরিবারের গ্রুপে ফরোয়ার্ড করুন।\nশুধুমাত্র সচেতনতার জন্য। চিকিৎসা পরামর্শ নয়।`,
+qs:[
+{q:'বিশ্ব স্বাস্থ্য সংস্থা (WHO) অনুযায়ী, প্রাপ্তবয়স্কদের প্রতি সপ্তাহে অন্তত কতক্ষণ মাঝারি ব্যায়াম (যেমন জোরে হাঁটা) করা উচিত?',o:['৬০ মিনিট','১৫০ মিনিট','৩০০ মিনিট','৬০০ মিনিট'],a:1,
+e:'সপ্তাহে অন্তত ১৫০ মিনিট মাঝারি ব্যায়াম (মোটামুটি সপ্তাহে ৫ দিন, দিনে ৩০ মিনিট), অথবা ৭৫ মিনিট জোরালো ব্যায়াম। ৩০০ মিনিট পর্যন্ত বাড়ালে আরও উপকার।',s:'WHO শারীরিক সক্রিয়তা নির্দেশিকা, ২০২০'},
+{q:'জোরে হাঁটার সময় কীভাবে বুঝবেন যে গতি মাঝারি?',o:['সহজেই গান গাইতে পারছেন','কথা বলতে পারছেন, কিন্তু গান গাইতে পারছেন না','এত হাঁপাচ্ছেন যে একটা কথাও বলতে পারছেন না','হৃদস্পন্দন বিশ্রামের সময়ের মতোই আছে'],a:1,
+e:'একে বলে "টক টেস্ট"। শ্বাস একটু দ্রুত, কিন্তু পুরো বাক্যে কথা বলতে পারছেন, মানে মাঝারি পরিশ্রম। একেবারেই কথা বলতে না পারলে গতি কমান।',s:'WHO ও CDC-র নির্দেশিকায় ব্যবহৃত টক টেস্ট'},
+{q:'ব্যায়ামের সময় এর মধ্যে কোনটি হলে সঙ্গে সঙ্গে থামবেন এবং চিকিৎসার সাহায্য নেবেন?',o:['শ্বাস দ্রুত হওয়া, যা গতি কমালে স্বাভাবিক হয়ে যায়','ঘাম হওয়া ও গরম লাগা','বুকে চাপ বা আঁটসাঁট ভাব, যা হাত, চোয়াল বা পিঠে ছড়াতে পারে','পরের দিন পায়ের পেশিতে ব্যথা'],a:2,
+e:'পরিশ্রমের সময় বুকে ব্যথা, চাপ বা আঁটসাঁট ভাব করোনারি আর্টারি ডিজিজ বা হার্ট অ্যাটাকের সতর্কসংকেত হতে পারে। থামুন, বসে পড়ুন এবং এখনই অ্যাম্বুলেন্স ডাকুন। নিজে গাড়ি চালিয়ে হাসপাতালে যাবেন না।',s:'হার্ট অ্যাটাকের প্রচলিত সতর্কসংকেত'},
+{q:'ব্যস্ত দিন। এর মধ্যে কোনটি সাপ্তাহিক ব্যায়ামের হিসেবে ধরা হয়?',o:['শুধু ৩০ মিনিট বা তার বেশি সময়ের ব্যায়াম','শুধু জিমে করা ব্যায়াম','যে কোনো দ্রুত নড়াচড়া, এমনকি অল্প সময়ের, যেমন সিঁড়ি ভাঙা','শুধু ভোরবেলার ব্যায়াম'],a:2,
+e:'WHO বলছে, প্রতিটি নড়াচড়াই কাজে লাগে। অল্প অল্প সময় যোগ হয়ে যায়: তিনবার ১০ মিনিট জোরে হাঁটা, একবার ৩০ মিনিট হাঁটার মতোই হিসেবে ধরা হয়। একটানা বসে থাকার সময় কমানোও উপকারী।',s:'WHO শারীরিক সক্রিয়তা নির্দেশিকা, ২০২০'},
+{q:'হার্ট অ্যাটাক, অ্যাঞ্জিওপ্লাস্টি বা বাইপাস সার্জারির পরে ব্যায়াম নিয়ে সাধারণত কী পরামর্শ দেওয়া হয়?',o:['সারা জীবন ব্যায়াম এড়িয়ে চলুন','ডাক্তারের পরামর্শে তত্ত্বাবধানে কার্ডিয়াক রিহ্যাবিলিটেশন প্রোগ্রামে যোগ দিন','সঙ্গে সঙ্গে ভারী ওজন তোলা শুরু করুন','হাঁটা শুরুর আগে অন্তত দুই বছর অপেক্ষা করুন'],a:1,
+e:'কার্ডিয়াক রিহ্যাবে থাকে তত্ত্বাবধানে ব্যায়াম, খাদ্যাভ্যাসের পরামর্শ ও সহায়তা। গবেষণায় দেখা গেছে, এতে আবার হার্ট অ্যাটাক ও হাসপাতালে ভর্তির সম্ভাবনা কমে, এবং বেশিরভাগ রোগী স্বাভাবিক জীবনে ফিরতে পারেন। সবাই একই গতিতে শুরু করেন না, তাই পরিকল্পনা ঠিক করবে আপনার হার্ট টিম।',s:'কার্ডিয়াক রিহ্যাবিলিটেশন নিয়ে Cochrane রিভিউ, ২০২১'}
+]}};
+function bd(n){return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])}
+let lang='en',i=0,score=0,picked=null,res=[];
+const $=id=>document.getElementById(id);
+const card=$('card'),svg=$('ecg'),fig=$('fig');
+function num(n){return lang==='bn'?bd(n):String(n)}
+function setScore(bump){const el=$('score');el.innerHTML=num(score)+'<small>/'+num(5)+'</small>';if(bump){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}}
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight,mid=H*0.62,seg=W/5;
+  let d=`M0 ${mid}`,dots='';
+  for(let k=0;k<5;k++){
+    const x=k*seg,c=x+seg*0.5,r=res[k];
+    const amp=r===undefined?0.18:r?0.5:0.3;
+    d+=` L${c-seg*0.22} ${mid} L${c-seg*0.14} ${mid-H*0.08} L${c-seg*0.08} ${mid} L${c-seg*0.04} ${mid+H*0.1} L${c} ${mid-H*amp} L${c+seg*0.05} ${mid+H*0.16} L${c+seg*0.1} ${mid} L${c+seg*0.24} ${mid-H*0.07} L${c+seg*0.34} ${mid} L${x+seg} ${mid}`;
+    const col=r===undefined?(k===i&&i<5?'#F3F7FB':'#2A4366'):r?'#2DD4BF':'#FF7A6B';
+    dots+=`<circle cx="${c}" cy="${H-8}" r="${k===i&&i<5?6:5}" fill="${col}"/>`;
+  }
+  const done=res.length,cut=done*seg;
+  svg.innerHTML=`<defs><clipPath id="cp"><rect x="0" y="0" width="${cut}" height="${H}"/></clipPath><filter id="gl"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+  <path d="${d}" fill="none" stroke="#2A4366" stroke-width="2.5" stroke-linejoin="round"/>
+  <g clip-path="url(#cp)"><path d="${d}" fill="none" stroke="#2DD4BF" stroke-width="5" opacity=".35" filter="url(#gl)"/><path d="${d}" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linejoin="round"/></g>${dots}`;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+  const t=T[lang];
+  document.body.classList.toggle('bn',lang==='bn');document.documentElement.lang=lang;
+  $('title').textContent=t.title;$('sub').textContent=t.sub;$('scoreL').textContent=t.score;$('emg').innerHTML='<b>'+t.tipH+'</b> '+esc(t.tips[Math.min(i,5)]);$('disc').textContent=t.disc;$('chan').textContent=t.chan;
+  $('lang-en').setAttribute('aria-pressed',lang==='en');$('lang-bn').setAttribute('aria-pressed',lang==='bn');
+  setScore(false);draw();
+  if(i>=5){return renderEnd()}
+  const q=t.qs[i],L='ABCD';
+  let h=`<p class="qn">${t.qn(i+1)}</p><h2 class="q">${esc(q.q)}</h2><div class="opts">`;
+  q.o.forEach((o,k)=>{let c='';if(picked!==null){c=k===q.a?'ok':k===picked?'no':'dim'}
+    h+=`<button class="opt ${c}" data-k="${k}" ${picked!==null?'disabled':''}><span class="k">${L[k]}</span><span>${esc(o)}</span></button>`});
+  h+='</div>';
+  if(picked!==null){const ok=picked===q.a;
+    h+=`<div class="fb ${ok?'ok':'no'}" role="status"><h3>${ok?t.ok:t.no}</h3><p>${esc(q.e)}</p><p class="src">${esc(q.s)}</p></div>
+    <div class="row"><button class="btn" id="next">${i===4?t.see:t.next}</button></div>`}
+  card.innerHTML=h;
+}
+function renderEnd(){
+  const t=T[lang];
+  let rec=t.qs.map((q,k)=>`<li><span style="background:${res[k]?'#2DD4BF':'#FF7A6B'}">${res[k]?'✓':'✗'}</span>${esc(q.o[q.a])}</li>`).join('');
+  card.innerHTML=`<div class="end"><p class="qn">${t.endH}</p><div class="big">${num(score)}/${num(5)}</div><p class="msg">${t.msgs[score]}</p>
+  <div class="row"><button class="btn" id="copy">${t.copy}</button><button class="btn ghost" id="again">${t.again}</button></div><p class="note" id="cnote" role="status"></p></div>
+  <ul class="recap">${rec}</ul>`;
+}
+card.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o&&picked===null){picked=+o.dataset.k;const ok=picked===T.en.qs[i].a;res[i]=ok;if(ok)score++;render();if(ok)setScore(true);return}
+  if(e.target.id==='next'){i++;picked=null;render();card.scrollIntoView({block:'nearest'});return}
+  if(e.target.id==='again'){i=0;score=0;picked=null;res=[];render();return}
+  if(e.target.id==='copy'){const txt=T[lang].share(score),n=$('cnote');
+    try{navigator.clipboard.writeText(txt).then(()=>{n.textContent=T[lang].copied},()=>{n.textContent=T[lang].copyFail+'\n\n'+txt})}catch(err){n.textContent=T[lang].copyFail+'\n\n'+txt}}
+});
+$('lang-en').addEventListener('click',()=>{lang='en';render()});
+$('lang-bn').addEventListener('click',()=>{lang='bn';render()});
+render();
+}
+</script>
+</body>
+</html>

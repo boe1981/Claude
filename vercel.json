@@ -1,6 +1,66 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "",
-  "buildCommand": "",
-  "outputDirectory": "."
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "out",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about.php",
+      "destination": "https://hiyaa.org/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.php",
+      "destination": "https://hiyaa.org/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact.php",
+      "destination": "https://hiyaa.org/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/appointment.php",
+      "destination": "https://hiyaa.org/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doctor-sandip-sardar-founder.php",
+      "destination": "https://hiyaa.org/team/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy.php",
+      "destination": "https://hiyaa.org/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/registration/ECSWorkshopRegistration.php",
+      "destination": "https://hiyaa.org/training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://hiyaa.org/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path+/index.html",
+      "destination": "https://hiyaa.org/:path+/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hiyaa.org"
+        }
+      ],
+      "destination": "https://hiyaa.org/:path*",
+      "statusCode": 301
+    }
+  ]
 }

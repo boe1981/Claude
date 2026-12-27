@@ -52,14 +52,14 @@
       "statusCode": 301
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.hiyaa.org"
         }
       ],
-      "destination": "https://hiyaa.org/:path*",
+      "destination": "https://hiyaa.org/$1",
       "statusCode": 301
     }
   ]

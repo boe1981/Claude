@@ -69,10 +69,10 @@ export const procedures: Procedure[] = [
   },
   {
     slug: "tricuspid-valve",
-    name: "Tricuspid valve repair",
+    name: "Tricuspid valve repair and replacement",
     short: "Repairing the valve on the right side of the heart, alone or together with mitral surgery.",
     what: "A leaking tricuspid valve can cause swelling of the legs and abdomen and tiredness. It often occurs alongside mitral valve disease.",
-    keyhole: "The tricuspid valve can be repaired through the same small right-sided incision, often in the same operation as mitral valve surgery.",
+    keyhole: "The tricuspid valve can be repaired or replaced through a small right-sided incision, either alone or in the same operation as mitral valve surgery.",
   },
   {
     slug: "asd-vsd",
@@ -87,6 +87,20 @@ export const procedures: Procedure[] = [
     short: "Removing a myxoma or other growth inside the heart through a small cut.",
     what: "Myxoma is the most common non-cancerous tumour of the heart. It can block blood flow or break off, so it is usually removed once found.",
     keyhole: "The tumour is removed through a small right-sided incision under 3-D camera vision.",
+  },
+  {
+    slug: "hocm",
+    name: "HOCM surgery (septal myectomy)",
+    short: "Removing thickened heart muscle that blocks the blood leaving the heart.",
+    what: "In hypertrophic obstructive cardiomyopathy (HOCM), the wall between the lower chambers is too thick and blocks blood leaving the heart. It can cause breathlessness, chest pain and fainting.",
+    keyhole: "When medicines are not enough, the extra muscle is removed through a small cut between the ribs, guided by a camera.",
+  },
+  {
+    slug: "thoracic",
+    name: "Keyhole thoracic surgery",
+    short: "Operations on the lungs and the space around them, through small cuts with a camera.",
+    what: "Problems such as a collapsed lung, infected fluid around the lung or a growth that is not cancer sometimes need an operation for diagnosis or treatment.",
+    keyhole: "The surgeon works through small cuts between the ribs with a camera. Doctors call this VATS. The heart-lung machine is not normally needed.",
   },
 ];
 

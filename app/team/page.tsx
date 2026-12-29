@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaBand, PageHero, SectionHead } from "@/components/Blocks";
-import { Check } from "@/components/Icons";
+import Link from "next/link";
+import { Arrow, Check } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Dr Sandip Sardar, Cardiac Surgeon, and Team",
@@ -31,11 +32,12 @@ export default function Page() {
             <p className="lead mt-5">Dr Sardar is a consultant cardiac surgeon in Kolkata whose practice focuses on keyhole heart surgery. He founded Hiyaa Heart Foundation to bring this care, and the training behind it, to patients and surgeons in Eastern India and beyond.</p>
             <h3 className="h3 mt-10">Experience and training</h3>
             <ul className="mt-4 space-y-3">
-              {["Consultant Cardiac Surgeon, Kolkata", "Founder, Hiyaa Heart Foundation", "Faculty, Endoscopic Cardiac Surgeons (ECS) Club", "Robotic cardiac surgery training and observership, National University Hospital, Singapore", "Former faculty, Medica Superspecialty Hospital, Kolkata (2013–2020)"].map((x) => (
+              {["Consultant Cardiac Surgeon, Kolkata", "Founder, Hiyaa Heart Foundation", "Robotic cardiac surgery training and observership, National University Hospital, Singapore", "Former faculty, Medica Superspecialty Hospital, Kolkata (2013–2020)"].map((x) => (
                 <li key={x} className="flex gap-3"><Check className="mt-0.5 size-5 flex-none text-brand" />{x}</li>
               ))}
             </ul>
-            <blockquote className="mt-10 rounded-3xl bg-wine p-7 font-display text-[19px] md:p-8 md:text-[22px] font-semibold leading-snug text-white">“Through Hiyaa, we connect hearts with trust, and in the operating theatre we repair them with precision. Every heartbeat deserves technology and tenderness in equal measure.”</blockquote>
+            <Link href="/team/dr-sandip-sardar/" className="mt-7 inline-flex items-center gap-2 font-display font-bold text-brand-dark hover:underline">Full profile <Arrow /></Link>
+            <blockquote className="mt-10 rounded-3xl bg-sky p-7 font-display text-[19px] md:p-8 md:text-[22px] font-semibold leading-snug">“Through Hiyaa, we connect hearts with trust, and in the operating theatre we repair them with precision. Every heartbeat deserves technology and tenderness in equal measure.”</blockquote>
           </div>
         </div>
       </section>

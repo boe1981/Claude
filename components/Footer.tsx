@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { procedureHref } from "@/lib/pages";
 import { nav, procedures, site } from "@/lib/site";
 import { Brand } from "./Header";
 import { WhatsApp } from "./Icons";
@@ -6,7 +7,7 @@ import { WhatsApp } from "./Icons";
 export default function Footer() {
   const c = site.clinic;
   return (
-    <footer className="bg-wine text-white/75">
+    <footer className="bg-wine text-white/85">
       <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-16 lg:grid-cols-4">
         <div className="col-span-2 lg:col-span-1">
           <Brand light />
@@ -22,7 +23,7 @@ export default function Footer() {
         <div>
           <h2 className="mb-4 text-[15px] font-bold text-white">Procedures</h2>
           <ul className="space-y-2.5 text-[15px]">
-            {procedures.map((p) => <li key={p.slug}><Link className="hover:text-white" href={`/procedures/#${p.slug}`}>{p.name}</Link></li>)}
+            {procedures.map((p) => <li key={p.slug}><Link className="hover:text-white" href={procedureHref(p.slug)}>{p.name}</Link></li>)}
           </ul>
         </div>
         <div className="col-span-2 lg:col-span-1">
@@ -36,7 +37,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-[13px] text-white/55 md:flex-row md:justify-between">
+        <div className="container-x flex flex-col gap-2 py-6 text-[13px] text-white/80 md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
           <p>The information on this website is general and is not a substitute for a medical consultation. <Link href="/privacy/" className="underline hover:text-white">Privacy</Link></p>
         </div>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.png", apple: "/apple-icon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#e86a00", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#2f5366", width: "device-width", initialScale: 1 };
 
 const orgLd = {
   "@context": "https://schema.org",
@@ -36,7 +36,7 @@ const orgLd = {
   medicalSpecialty: ["CardiovascularSurgery", "Cardiovascular"],
   openingHours: site.hoursSchema,
   address: { "@type": "PostalAddress", streetAddress: site.clinic.street, addressLocality: `${site.clinic.locality}, ${site.clinic.city}`, addressRegion: site.clinic.region, postalCode: site.clinic.postcode, addressCountry: site.clinic.country },
-  employee: { "@type": "Physician", name: "Dr Sandip Sardar", jobTitle: "Lead Cardiac Surgeon and Founder", medicalSpecialty: "CardiovascularSurgery" },
+  employee: { "@type": "Person", "@id": `${site.url}/team/dr-sandip-sardar/#person`, name: "Dr Sandip Sardar", jobTitle: "Lead Cardiac Surgeon and Founder" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

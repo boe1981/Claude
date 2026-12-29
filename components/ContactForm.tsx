@@ -26,7 +26,7 @@ export default function ContactForm() {
 
   const field = "mt-1.5 block w-full rounded-xl border border-line bg-white px-4 py-3 text-[16px] text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10";
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4 rounded-3xl bg-white p-6 text-ink shadow-2xl shadow-wine/20 md:p-9">
+    <form onSubmit={onSubmit} noValidate className="grid content-start gap-4 self-start rounded-3xl bg-white p-6 text-ink shadow-xl shadow-wine/10 md:p-9">
       <h3 className="h3">Request an appointment</h3>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-[15px] font-semibold">Full name<input name="name" id="name" autoComplete="name" required className={field} /></label>
@@ -39,7 +39,7 @@ export default function ContactForm() {
         </label>
       </div>
       <label className="text-[15px] font-semibold">Message (optional)<textarea name="message" id="message" rows={4} className={field} placeholder="Tell us briefly about your condition or reports" /></label>
-      {error && <p role="alert" className="text-[15px] font-semibold text-brand">{error}</p>}
+      {error && <p role="alert" className="text-[15px] font-semibold text-[#a8433a]">{error}</p>}
       {link ? (
         <div role="status" className="rounded-2xl bg-emerald-50 p-5">
           <p className="mb-3 text-[15px]">Your message is ready. Tap below to send it to us on WhatsApp.</p>

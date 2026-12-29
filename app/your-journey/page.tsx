@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const stages = [
   { img: "/images/heart-consultation.webp", alt: "Doctor explaining a heart model to a patient", t: "Consultation at the Hiyaa clinic", d: "We review your symptoms, echo, angiography and other reports, examine you and explain your options. If surgery is advised, we plan the approach and answer every question you and your family have.", pts: ["Report and scan review", "TEE or further tests if needed", "Written surgical plan and cost estimate"] },
-  { img: "/images/keyhole-surgery-team.webp", alt: "Surgical team performing keyhole heart surgery", t: "Keyhole surgery", d: "Your operation takes place at our partner hospital in Kolkata, with Dr Sardar and the same dedicated team.", pts: ["Admission and pre-operative checks", "Keyhole operation", "Intensive care monitoring after surgery"] },
+  { img: "/images/keyhole-ports-light.webp", alt: "Surgeons working with slim instruments through small ports", t: "Keyhole surgery", d: "Your operation takes place at our partner hospital in Kolkata, with Dr Sardar and the same dedicated team.", pts: ["Admission and pre-operative checks", "Keyhole operation", "Intensive care monitoring after surgery"] },
   { img: "/images/post-surgery-care.webp", alt: "Doctor reassuring a patient recovering in a hospital bed", t: "Recovery and follow-up", d: "With smaller incisions most patients sit up, walk and go home sooner than after open surgery. We stay with you through rehabilitation and long-term follow-up.", pts: ["Early mobilisation and physiotherapy", "Discharge advice and medicines", "Follow-up visits at the Hiyaa clinic"] },
 ];
 
@@ -24,7 +24,7 @@ export default function Page() {
         <div className="container-x space-y-20">
           {stages.map((s, i) => (
             <div key={s.t} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-              <img src={s.img} alt={s.alt} className={`aspect-[4/3] w-full rounded-3xl object-cover ${i % 2 ? "lg:order-2" : ""}`} loading="lazy" />
+              <div className={`parallax aspect-[4/3] rounded-3xl ${i % 2 ? "lg:order-2" : ""}`}><img src={s.img} alt={s.alt} loading="lazy" /></div>
               <div>
                 <p className="eyebrow">Step {i + 1}</p>
                 <h2 className="h2">{s.t}</h2>
@@ -35,11 +35,11 @@ export default function Page() {
           ))}
         </div>
       </section>
-      <section className="section bg-wine text-white">
+      <section className="section bg-leaf">
         <div className="container-x grid gap-10 lg:grid-cols-2">
-          <SectionHead light eyebrow="Before you visit" title="What to bring to your first consultation" lead="Bringing these helps us give you a clear answer at your first visit." />
+          <SectionHead eyebrow="Before you visit" title="What to bring to your first consultation" lead="Bringing these helps us give you a clear answer at your first visit." />
           <ul className="grid content-start gap-3 sm:grid-cols-2">
-            {bring.map((b) => <li key={b} className="flex gap-3 rounded-2xl bg-wine-2 p-5"><Check className="mt-0.5 size-5 flex-none text-brand-light" />{b}</li>)}
+            {bring.map((b) => <li key={b} className="flex gap-3 rounded-2xl bg-white p-5"><Check className="mt-0.5 size-5 flex-none text-brand" />{b}</li>)}
           </ul>
         </div>
       </section>

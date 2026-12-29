@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/Blocks";
+import { procedurePages } from "@/lib/pages";
 import { procedures } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Keyhole Heart Surgery Procedures in Kolkata",
-  description: "Keyhole mitral and aortic valve surgery, keyhole bypass surgery, tricuspid repair, ASD and VSD closure and myxoma removal in Kolkata.",
+  description: "Keyhole mitral and aortic valve surgery, keyhole bypass surgery, tricuspid repair, ASD closure, HOCM and myxoma surgery, and keyhole chest surgery in Kolkata.",
   alternates: { canonical: "/procedures/" },
 };
 
@@ -13,7 +14,7 @@ export default function Page() {
   const ld = { "@context": "https://schema.org", "@graph": procedures.map((p) => ({ "@type": "MedicalProcedure", name: p.name, description: p.short, procedureType: "https://schema.org/SurgicalProcedure", howPerformed: p.keyhole })) };
   return (
     <>
-      <PageHero crumb="Procedures" eyebrow="What we treat" title="Keyhole heart operations" lead="Each of these operations can be performed by keyhole surgery, through small cuts between the ribs." image="/images/cardiac-surgery-team.webp" alt="Cardiac surgeon operating with a surgical headlamp" />
+      <PageHero crumb="Procedures" eyebrow="What we treat" title="Keyhole heart and chest operations" lead="Each of these operations can be performed by keyhole surgery, through small cuts between the ribs." image="/images/keyhole-hands-wide.webp" alt="Surgeons working with a camera and slim instruments" />
       <section className="section">
         <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-[3fr_9fr]">
           <nav aria-label="Procedures" className="min-w-0 lg:sticky lg:top-32 lg:self-start">
@@ -34,6 +35,7 @@ export default function Page() {
                   <div><h3 className="font-display text-[16px] font-bold">The keyhole approach</h3><p className="mt-2 leading-relaxed text-mute">{p.keyhole}</p></div>
                 </div>
                 <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+                  {procedurePages.filter((x) => x.slug === p.slug).map((x) => <Link key={x.path} href={`/procedures/${x.path}/`} className="inline-flex font-display font-bold text-brand hover:underline">Read about {x.crumb.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</Link>)}
                   <Link href="/contact/#book" className="inline-flex font-display font-bold text-brand hover:underline">Ask about {p.name.split(" (")[0].replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</Link>
                 </div>
               </article>

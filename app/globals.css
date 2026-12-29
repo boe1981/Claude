@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #d96200;
-  --color-brand-dark: #b04f00;
-  --color-brand-light: #fbad41;
-  --color-wine: #0e2235;
-  --color-wine-2: #18324a;
-  --color-blush: #fff4e8;
-  --color-ink: #14202b;
-  --color-mute: #52606d;
-  --color-line: #eee3d8;
-  --color-wa: #128c4a;
+  --color-brand: #2e7189;
+  --color-brand-dark: #245a6e;
+  --color-brand-light: #f2cfa6;
+  --color-wine: #2f5366;
+  --color-wine-2: #3b6175;
+  --color-blush: #f8f5f0;
+  --color-ink: #22343f;
+  --color-mute: #566872;
+  --color-line: #e2e8ea;
+  --color-sky: #e3f4fa;
+  --color-leaf: #e6f1e9;
+  --color-peach: #fbeee1;
+  --color-sun: #f2cfa6;
+  --color-wa: #2f7d5b;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
@@ -40,4 +44,17 @@ p { text-wrap: pretty; }
   .btn-wa { background: var(--color-wa); color: #fff; }
   .prose-hiyaa p { margin-bottom: 1em; line-height: 1.7; }
   .tbc { display: inline-block; background: #ffe9a8; color: #3a2a00; font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 4px; margin-left: 6px; vertical-align: middle; font-family: var(--font-sans); }
+}
+
+/* Parallax: scroll-driven, CSS only. Browsers without support show a still picture.
+   Wrappers must clip, not hide: overflow hidden would become the scroll container. */
+.parallax { position: relative; overflow: clip; }
+.parallax > img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; max-width: none; object-fit: cover; }
+@keyframes parallax-drift { from { translate: 0 -9%; } to { translate: 0 9%; } }
+@keyframes parallax-hero { to { translate: 0 180px; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parallax > img { animation: parallax-drift linear both; animation-timeline: view(); }
+    .parallax-hero { animation: parallax-hero linear both; animation-timeline: scroll(root); animation-range: 0 700px; }
+  }
 }

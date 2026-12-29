@@ -37,3 +37,4 @@ All photos are licensed from Adobe Stock (standard licence, licensed 2026-12-13 
 - robot-arms-ai.webp: Adobe Stock 1536295295 (made with AI)
 - joyful-recovery.webp: Adobe Stock 1703872934 (made with AI)
 - hero-heart-hands.webp: Adobe Stock 333262223 (home hero, supplied by Sandip)
+- video-keyhole-explained.webp: still from Dr Sardar's own YouTube video LqcjK7Qk9CM

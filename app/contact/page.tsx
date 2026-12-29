@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
-import { Clock, Mail, Phone, Pin, WhatsApp } from "@/components/Icons";
+import { Clock, Mail, Phone, Pin, WhatsApp, YouTube } from "@/components/Icons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -36,6 +36,7 @@ export default function Page() {
           <div className="mt-10 flex flex-wrap gap-3">
             <a href={site.whatsapp} target="_blank" rel="noopener" className="btn btn-wa"><WhatsApp /> Message us on WhatsApp</a>
             <a href={site.whatsappChannel} target="_blank" rel="noopener" className="btn border border-brand/40 text-brand-dark hover:bg-white/50"><WhatsApp /> Follow our channel</a>
+            <a href={site.youtube} target="_blank" rel="noopener" className="btn border border-brand/40 text-brand-dark hover:bg-white/50"><YouTube /> Watch on YouTube</a>
           </div>
           <p className="mt-8 rounded-2xl bg-white/70 p-5 text-[14px] text-ink/85">Consultations take place at the Hiyaa clinic. Surgery is performed at our partner hospital in Kolkata, which we explain at your consultation. In a medical emergency call 112.</p>
         </div>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { procedureHref } from "@/lib/pages";
 import { nav, procedures, site } from "@/lib/site";
 import { Brand } from "./Header";
-import { WhatsApp } from "./Icons";
+import { WhatsApp, YouTube } from "./Icons";
 
 export default function Footer() {
   const c = site.clinic;
@@ -13,6 +13,7 @@ export default function Footer() {
           <Brand light />
           <p className="mt-5 text-[15px] leading-relaxed">{site.descriptor}. {site.signature}</p>
           <a href={site.whatsappChannel} target="_blank" rel="noopener" className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[14px] font-semibold text-white hover:bg-white/10"><WhatsApp /> Follow our WhatsApp channel</a>
+          <a href={site.youtube} target="_blank" rel="noopener" className="mt-3 flex w-fit items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-[14px] font-semibold text-white hover:bg-white/10"><YouTube /> Dr Sardar on YouTube</a>
         </div>
         <div>
           <h2 className="mb-4 text-[15px] font-bold text-white">Explore</h2>

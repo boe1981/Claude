@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, JsonLd, PageHero, SectionHead } from "@/components/Blocks";
-import { Arrow, Check } from "@/components/Icons";
+import { Arrow, Check, YouTube } from "@/components/Icons";
 import { keyholeExplained, procedureHref, surgeon } from "@/lib/pages";
 import { procedures, site } from "@/lib/site";
 
@@ -33,6 +33,7 @@ const ld = {
         jobTitle: "Consultant Cardiac Surgeon",
         url,
         worksFor: clinic,
+        sameAs: [site.youtube],
         knowsAbout: ["Mitral valve surgery", "Coronary artery bypass surgery", "Atrial septal defect closure", "Endoscopic cardiac surgery", "Robotic cardiac surgery"],
         ...(surgeon.languages.length > 0 && { knowsLanguage: surgeon.languages }),
       },
@@ -70,6 +71,7 @@ export default function Page() {
               <p>Not every patient is suited to keyhole surgery. When conventional surgery, a catheter treatment or medicines would be safer, Dr Sardar will tell you so.</p>
             </div>
             <Link href="/training/" className="mt-7 inline-flex items-center gap-2 font-display font-bold text-brand-dark hover:underline">Training for surgeons <Arrow /></Link>
+            <a href={site.youtube} target="_blank" rel="noopener" className="mt-4 flex w-fit items-center gap-2 font-display font-bold text-brand-dark hover:underline"><YouTube /> Dr Sardar’s videos on YouTube</a>
           </div>
           <div className="space-y-10 self-start rounded-3xl bg-blush p-8 md:p-10">
             <Facts title="Qualifications" items={surgeon.qualifications} />

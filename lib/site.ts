@@ -11,6 +11,7 @@ export const site = {
   phoneHref: "tel:+918697267710",
   whatsapp: "https://wa.me/918697267710",
   whatsappChannel: "https://whatsapp.com/channel/0029VbETI0JEgGfJfj5eqq2J",
+  youtube: "https://www.youtube.com/@DrSandipSardar",
   email: "info@hiyaa.org",
   hours: "Mon–Sat, 10 am – 6 pm", // confirmed
   hoursSchema: "Mo-Sa 10:00-18:00",

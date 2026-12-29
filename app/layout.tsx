@@ -30,7 +30,7 @@ const orgLd = {
   description: site.descriptor,
   logo: `${site.url}/images/logo.png`,
   url: site.url,
-  sameAs: [site.whatsappChannel],
+  sameAs: [site.whatsappChannel, site.youtube],
   telephone: "+918697267710",
   email: site.email,
   medicalSpecialty: ["CardiovascularSurgery", "Cardiovascular"],

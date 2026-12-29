@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WatchVideo from "@/components/WatchVideo";
 import { CtaBand, Faq, SectionHead } from "@/components/Blocks";
 import { Arrow, Check, WhatsApp } from "@/components/Icons";
 import { procedureHref, procedurePages } from "@/lib/pages";
@@ -97,6 +98,8 @@ export default function Home() {
           <Link href="/keyhole-heart-surgery/" className="btn btn-outline mt-10 text-brand-dark">Learn about keyhole heart surgery <Arrow /></Link>
         </div>
       </section>
+
+      <WatchVideo />
 
       {/* Procedures */}
       <section className="section">

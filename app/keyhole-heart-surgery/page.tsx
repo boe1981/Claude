@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import WatchVideo from "@/components/WatchVideo";
 import { CtaBand, PageHero, SectionHead } from "@/components/Blocks";
 import { Check } from "@/components/Icons";
 
@@ -80,6 +81,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <WatchVideo schema />
 
       <section className="section">
         <div className="container-x">

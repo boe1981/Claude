@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Book a Consultation with a Heart Surgeon in Kolkata",
-  description: "Book a consultation at Hiyaa Heart Foundation, Chambers Mall, East Kolkata Township. Call or WhatsApp +91 86972 67710.",
+  description: "Book a consultation at Hiyaa Heart Foundation, 256 Rash Behari Avenue, East Kolkata Township. Call or WhatsApp +91 86972 67710.",
   alternates: { canonical: "/contact/" },
 };
 

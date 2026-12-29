@@ -17,7 +17,7 @@ export default function Header() {
         <div className="container-x flex h-10 items-center gap-6">
           <a href={site.phoneHref} className="flex items-center gap-1.5 hover:text-white"><Phone className="size-3.5" />{site.phone}</a>
           <span className="hidden items-center gap-1.5 sm:flex"><Clock className="size-3.5" />{site.hours}</span>
-          <span className="hidden items-center gap-1.5 lg:flex"><Pin className="size-3.5" />Chambers Mall, East Kolkata Township</span>
+          <span className="hidden items-center gap-1.5 lg:flex"><Pin className="size-3.5" />256 Rash Behari Avenue, East Kolkata Township</span>
           <a href={site.whatsapp} target="_blank" rel="noopener" className="ml-auto flex items-center gap-1.5 font-semibold text-white hover:text-brand-light"><WhatsApp className="size-4" />WhatsApp us</a>
         </div>
       </div>

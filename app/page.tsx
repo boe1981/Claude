@@ -6,7 +6,7 @@ import { faqs, procedures, site } from "@/lib/site";
 const creds = [["Faculty", "Endoscopic Cardiac Surgeons (ECS) Club"]];
 
 const steps = [
-  ["Consult at Hiyaa", "A full assessment, echo and TEE review, and a clear surgical plan at our clinic in Chambers Mall, East Kolkata Township."],
+  ["Consult at Hiyaa", "A full assessment, echo and TEE review, and a clear surgical plan at our clinic in East Kolkata Township."],
   ["Keyhole surgery", "Dr Sardar and team operate through 2–3 cm incisions between the ribs, guided by a 3-D camera and, in some operations, helped by a robot."],
   ["Recovery with care", "Less pain and a shorter hospital stay, followed by personalised rehabilitation and follow-up visits."],
 ];

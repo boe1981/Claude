@@ -16,13 +16,13 @@ export const site = {
   hoursSchema: "Mo-Sa 10:00-18:00",
   clinic: {
     name: "Hiyaa Heart Foundation Clinic",
-    street: "Chambers Mall, Sector E",
+    street: "256 Rash Behari Avenue, Sector B",
     locality: "East Kolkata Township",
     city: "Kolkata",
     region: "West Bengal",
     postcode: "700107",
     country: "IN",
-    maps: "https://www.google.com/maps/search/?api=1&query=Chambers+Mall+Sector+E+East+Kolkata+Township+Kolkata+700107",
+    maps: "https://www.google.com/maps?cid=8227022355913416196",
   },
   // Surgery takes place at a partner hospital; Dr Sardar asked not to name it on the site.
 } as const;
@@ -101,7 +101,7 @@ export const faqs = [
   },
   {
     q: "Where will my consultation and surgery take place?",
-    a: "Consultations, reviews of your reports and surgical planning take place at the Hiyaa clinic in Chambers Mall, East Kolkata Township. The operation itself and your hospital stay are at our partner hospital in Kolkata, which we explain in detail at your consultation.",
+    a: "Consultations, reviews of your reports and surgical planning take place at the Hiyaa clinic in East Kolkata Township. The operation itself and your hospital stay are at our partner hospital in Kolkata, which we explain in detail at your consultation.",
   },
   {
     q: "What should I bring to my first consultation?",

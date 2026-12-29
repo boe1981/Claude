@@ -7,7 +7,7 @@ const creds = [["Faculty", "Endoscopic Cardiac Surgeons (ECS) Club"]];
 
 const steps = [
   ["Consult at Hiyaa", "A full assessment, echo and TEE review, and a clear surgical plan at our clinic in Chambers Mall, East Kolkata Township."],
-  ["Keyhole surgery", "Dr Sardar and team operate through 2–3 cm incisions between the ribs, using 3-D endoscopic and robotic systems."],
+  ["Keyhole surgery", "Dr Sardar and team operate through 2–3 cm incisions between the ribs, guided by a 3-D camera and, in some operations, helped by a robot."],
   ["Recovery with care", "Less pain and a shorter hospital stay, followed by personalised rehabilitation and follow-up visits."],
 ];
 
@@ -24,7 +24,7 @@ export default function Home() {
           <div className="max-w-2xl md:max-w-[min(42rem,52%)]">
             <p className="eyebrow !text-brand-light">{site.descriptor}, Kolkata</p>
             <h1 className="h1">Heart surgery through the smallest possible incision</h1>
-            <p className="mt-6 max-w-xl text-[19px] leading-relaxed text-white/85">Robotic and endoscopic keyhole surgery for valve disease, coronary bypass and holes in the heart, led by cardiac surgeon Dr Sandip Sardar. Less pain, a shorter stay and a faster return to life.</p>
+            <p className="mt-6 max-w-xl text-[19px] leading-relaxed text-white/85">Keyhole heart surgery for valve disease, coronary bypass and holes in the heart, led by cardiac surgeon Dr Sandip Sardar. Less pain, a shorter stay and a faster return to life.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact/#book" className="btn btn-primary">Book a consultation <Arrow /></Link>
               <Link href="/keyhole-heart-surgery/" className="btn btn-outline text-white">How keyhole surgery works</Link>
@@ -32,7 +32,7 @@ export default function Home() {
             <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/20 pt-8">
               <div><dt className="text-[14px] text-white/70">Incision size</dt><dd className="whitespace-nowrap font-display text-[22px] font-extrabold sm:text-[28px]">2–3 cm</dd></div>
               <div><dt className="text-[14px] text-white/70">Breastbone</dt><dd className="whitespace-nowrap font-display text-[22px] font-extrabold sm:text-[28px]">Intact</dd></div>
-              <div><dt className="text-[14px] text-white/70">Procedures</dt><dd className="whitespace-nowrap font-display text-[22px] font-extrabold sm:text-[28px]">6 types</dd></div>
+              <div><dt className="text-[14px] text-white/70">Procedures</dt><dd className="whitespace-nowrap font-display text-[22px] font-extrabold sm:text-[28px]">{procedures.length} types</dd></div>
             </dl>
           </div>
         </div>
@@ -70,18 +70,18 @@ export default function Home() {
       <section className="section">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="relative">
-            <img src="/images/keyhole-surgery-team.webp" alt="Surgical team performing a minimally invasive operation" className="aspect-[4/3] w-full rounded-3xl object-cover" loading="lazy" />
+            <img src="/images/keyhole-surgery-team.webp" alt="Surgical team performing a keyhole operation" className="aspect-[4/3] w-full rounded-3xl object-cover" loading="lazy" />
             <div className="absolute -bottom-6 right-4 max-w-[260px] rounded-2xl bg-brand p-5 text-white shadow-xl md:-right-6">
-              <p className="font-display text-[15px] font-bold leading-snug">Every robotic heart operation is endoscopic. Not every endoscopic operation needs a robot.</p>
+              <p className="font-display text-[15px] font-bold leading-snug">Small cuts between the ribs. The breastbone stays whole.</p>
             </div>
           </div>
           <div>
             <p className="eyebrow">Our approach</p>
-            <h2 className="h2">One approach to heart surgery, two levels of technology</h2>
+            <h2 className="h2">What keyhole heart surgery means</h2>
             <p className="lead mt-5">Instead of opening the breastbone, we reach the heart through small openings between the ribs. A camera gives a magnified 3-D view, and fine instruments do the work inside the chest.</p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-line p-6"><h3 className="h3">Endoscopic</h3><p className="mt-2 text-[16px] text-mute">The surgeon works with long, fine instruments under high-definition camera vision.</p></div>
-              <div className="rounded-2xl border border-line p-6"><h3 className="h3">Robotic-assisted</h3><p className="mt-2 text-[16px] text-mute">Robotic arms turn the surgeon’s hand movements into precise, tremor-free micro-movements.</p></div>
+              <div className="rounded-2xl border border-line p-6"><h3 className="h3">With a camera</h3><p className="mt-2 text-[16px] text-mute">The surgeon works with long, fine instruments while watching a high-definition camera view.</p></div>
+              <div className="rounded-2xl border border-line p-6"><h3 className="h3">With a robot’s help</h3><p className="mt-2 text-[16px] text-mute">In some operations a robot holds the instruments and follows the surgeon’s hand movements exactly.</p></div>
             </div>
             <Link href="/keyhole-heart-surgery/" className="mt-8 inline-flex items-center gap-2 font-display font-bold text-brand hover:gap-3 transition-all">Learn about keyhole heart surgery <Arrow /></Link>
           </div>
@@ -92,14 +92,14 @@ export default function Home() {
       <section className="section bg-blush">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHead eyebrow="Procedures" title="Complex heart operations, through a keyhole" lead="The conditions we treat most often with a minimally invasive approach." />
+            <SectionHead eyebrow="Procedures" title="Complex heart operations, through a keyhole" lead="The conditions we treat most often with keyhole surgery." />
             <Link href="/procedures/" className="btn btn-outline mb-12 self-start text-brand md:self-auto">All procedures</Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {procedures.map((p) => (
               <Link key={p.slug} href={`/procedures/#${p.slug}`} className="group flex flex-col rounded-3xl bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-wine/10">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="rounded-full bg-blush px-3 py-1 text-[13px] font-semibold text-brand">{p.robotic ? "Endoscopic or robotic" : "Endoscopic"}</span>
+                  <span className="rounded-full bg-blush px-3 py-1 text-[13px] font-semibold text-brand">Keyhole surgery</span>
                   <Arrow className="size-5 text-brand transition group-hover:translate-x-1" />
                 </div>
                 <h3 className="h3 mt-5">{p.name}</h3>
@@ -138,7 +138,7 @@ export default function Home() {
             <p className="mt-2 font-display text-[18px] font-semibold text-mute">Consultant Cardiac Surgeon and Founder, Hiyaa Heart Foundation</p>
             <blockquote className="mt-8 border-l-4 border-brand pl-6 font-display text-[22px] font-semibold leading-snug md:text-[26px]">“Every heartbeat deserves technology and tenderness in equal measure.”</blockquote>
             <ul className="mt-8 grid gap-3 text-[16px] sm:grid-cols-2">
-              {["Faculty, Endoscopic Cardiac Surgeons (ECS) Club", "Robotic cardiac surgery training, National University Hospital, Singapore", "Former faculty, Medica Superspecialty Hospital (2013–2020)", "Teaches endoscopic and robotic techniques to surgeons across India"].map((x) => (
+              {["Faculty, Endoscopic Cardiac Surgeons (ECS) Club", "Robotic cardiac surgery training, National University Hospital, Singapore", "Former faculty, Medica Superspecialty Hospital (2013–2020)", "Teaches keyhole heart surgery to surgeons across India"].map((x) => (
                 <li key={x} className="flex gap-3"><Check className="mt-0.5 size-5 flex-none text-brand" />{x}</li>
               ))}
             </ul>
@@ -151,7 +151,7 @@ export default function Home() {
       <section className="pb-24">
         <div className="container-x grid gap-6 md:grid-cols-2">
           {[
-            ["/training/", "/images/surgical-training.webp", "Surgeons training together in an operating theatre", "For surgeons", "Training the next generation", "Workshops, masterclasses and hands-on dry-lab and wet-lab courses in minimally invasive cardiac surgery."],
+            ["/training/", "/images/surgical-training.webp", "Surgeons training together in an operating theatre", "For surgeons", "Training the next generation", "Workshops, masterclasses and hands-on dry-lab and wet-lab courses in keyhole heart surgery."],
             ["/international-patients/", "/images/kolkata-howrah-bridge.webp", "Howrah Bridge in Kolkata at sunrise", "From abroad", "International patients", "Report review and a cost estimate before you travel, plus help with visas, travel and your stay in Kolkata."],
           ].map(([href, img, alt, tag, t, d]) => (
             <Link key={href} href={href} className="group relative isolate flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl p-8 text-white md:p-10">

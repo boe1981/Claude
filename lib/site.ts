@@ -4,7 +4,7 @@
 export const site = {
   name: "Hiyaa Heart Foundation",
   short: "Hiyaa",
-  descriptor: "Centre for Robotic and Endoscopic Cardiac Surgery",
+  descriptor: "Centre for Keyhole Heart Surgery",
   url: "https://hiyaa.org",
   signature: "Expert consultation. Keyhole surgery. Recovery with care.",
   phone: "+91 86972 67710",
@@ -43,7 +43,6 @@ export type Procedure = {
   short: string;
   what: string;
   keyhole: string;
-  robotic: boolean;
 };
 
 export const procedures: Procedure[] = [
@@ -53,23 +52,20 @@ export const procedures: Procedure[] = [
     short: "Repairing or replacing a leaking or narrowed mitral valve through a small opening on the right side of the chest.",
     what: "The mitral valve controls blood flow between the left chambers of the heart. When it leaks (regurgitation) or narrows (stenosis), the heart has to work harder, causing breathlessness and tiredness.",
     keyhole: "We reach the valve through a 2–3 cm incision between the ribs on the right side, guided by a 3-D camera. Wherever possible we repair your own valve; when it cannot be repaired, we replace it.",
-    robotic: true,
   },
   {
     slug: "aortic-valve",
     name: "Aortic valve surgery",
-    short: "Replacing a narrowed or leaking aortic valve without splitting the whole breastbone.",
+    short: "Replacing a narrowed or leaking aortic valve through a small cut between the ribs.",
     what: "The aortic valve lets blood leave the heart for the rest of the body. A narrowed or leaking aortic valve can cause chest pain, fainting or breathlessness.",
     keyhole: "The valve is replaced through a small incision, so the breastbone stays intact and the chest wall recovers sooner.",
-    robotic: true,
   },
   {
     slug: "tecab",
-    name: "Totally endoscopic coronary bypass (TECAB)",
-    short: "Coronary artery bypass performed entirely through small ports, without opening the chest.",
+    name: "Keyhole bypass surgery",
+    short: "Coronary artery bypass done entirely through small cuts, without opening the chest.",
     what: "Coronary artery disease narrows the arteries that feed the heart muscle. A bypass uses another blood vessel to carry blood around the blockage.",
-    keyhole: "With robotic assistance, the bypass graft is prepared and joined through ports a few millimetres to centimetres wide. Suitability depends on which arteries are blocked.",
-    robotic: true,
+    keyhole: "The surgeon prepares and joins the bypass graft through a few 5 mm cuts and one 3 cm cut between the ribs, guided by a camera, with or without a robot. Several blocked arteries can be treated in one operation. Suitability depends on which arteries are blocked.",
   },
   {
     slug: "tricuspid-valve",
@@ -77,7 +73,6 @@ export const procedures: Procedure[] = [
     short: "Repairing the valve on the right side of the heart, alone or together with mitral surgery.",
     what: "A leaking tricuspid valve can cause swelling of the legs and abdomen and tiredness. It often occurs alongside mitral valve disease.",
     keyhole: "The tricuspid valve can be repaired through the same small right-sided incision, often in the same operation as mitral valve surgery.",
-    robotic: true,
   },
   {
     slug: "asd-vsd",
@@ -85,26 +80,24 @@ export const procedures: Procedure[] = [
     short: "Closing a hole between the heart’s chambers through a keyhole approach.",
     what: "An atrial or ventricular septal defect is a hole in the wall between two chambers of the heart. Some are found only in adulthood.",
     keyhole: "Holes that are unsuitable for a catheter device can be closed surgically through a small incision, with a discreet scar.",
-    robotic: true,
   },
   {
     slug: "cardiac-tumour",
-    name: "Cardiac tumour removal",
-    short: "Removing tumours such as atrial myxoma through a keyhole approach.",
+    name: "Left atrial myxoma and heart tumour removal",
+    short: "Removing a myxoma or other growth inside the heart through a small cut.",
     what: "Myxoma is the most common non-cancerous tumour of the heart. It can block blood flow or break off, so it is usually removed once found.",
     keyhole: "The tumour is removed through a small right-sided incision under 3-D camera vision.",
-    robotic: true,
   },
 ];
 
 export const faqs = [
   {
     q: "Is keyhole heart surgery suitable for everyone?",
-    a: "No. Suitability depends on your heart condition, your scans and your general health. At your consultation Dr Sardar reviews your echo and other reports and explains whether a keyhole, robotic or conventional approach is safest for you.",
+    a: "No. Suitability depends on your heart condition, your scans and your general health. At your consultation Dr Sardar reviews your echo and other reports and explains whether keyhole or conventional surgery is safest for you.",
   },
   {
-    q: "What is the difference between robotic and endoscopic surgery?",
-    a: "Both are done through small openings between the ribs with a camera inside the chest. In endoscopic surgery the surgeon holds long, fine instruments; in robotic surgery the instruments are held by robotic arms that the surgeon controls from a console. Every robotic heart operation is endoscopic, but not every endoscopic operation needs a robot.",
+    q: "Is a robot used in keyhole heart surgery?",
+    a: "Sometimes. All keyhole heart surgery is done through small cuts between the ribs, with a camera inside the chest. In some operations the surgeon holds long, fine instruments, which doctors call endoscopic surgery. In others a robot holds the instruments, which is called robotic surgery. The surgeon controls the robot at all times.",
   },
   {
     q: "Where will my consultation and surgery take place?",

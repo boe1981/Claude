@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const stages = [
   { img: "/images/heart-consultation.webp", alt: "Doctor explaining a heart model to a patient", t: "Consultation at the Hiyaa clinic", d: "We review your symptoms, echo, angiography and other reports, examine you and explain your options. If surgery is advised, we plan the approach and answer every question you and your family have.", pts: ["Report and scan review", "TEE or further tests if needed", "Written surgical plan and cost estimate"] },
-  { img: "/images/keyhole-surgery-team.webp", alt: "Surgical team performing keyhole heart surgery", t: "Keyhole surgery", d: "Your operation takes place at our partner hospital in Kolkata, with Dr Sardar and the same dedicated team.", pts: ["Admission and pre-operative checks", "Keyhole or robotic operation", "Intensive care monitoring after surgery"] },
+  { img: "/images/keyhole-surgery-team.webp", alt: "Surgical team performing keyhole heart surgery", t: "Keyhole surgery", d: "Your operation takes place at our partner hospital in Kolkata, with Dr Sardar and the same dedicated team.", pts: ["Admission and pre-operative checks", "Keyhole operation", "Intensive care monitoring after surgery"] },
   { img: "/images/post-surgery-care.webp", alt: "Doctor reassuring a patient recovering in a hospital bed", t: "Recovery and follow-up", d: "With smaller incisions most patients sit up, walk and go home sooner than after open surgery. We stay with you through rehabilitation and long-term follow-up.", pts: ["Early mobilisation and physiotherapy", "Discharge advice and medicines", "Follow-up visits at the Hiyaa clinic"] },
 ];
 

@@ -3,8 +3,8 @@ import { CtaBand, PageHero, SectionHead } from "@/components/Blocks";
 import { Check } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Robotic and Endoscopic Keyhole Heart Surgery",
-  description: "How robotic and endoscopic keyhole heart surgery works: 2–3 cm incisions between the ribs, a 3-D camera and precise instruments, with no need to split the breastbone.",
+  title: "Keyhole Heart Surgery in Kolkata: How It Works",
+  description: "How keyhole heart surgery (endoscopic and robotic) works: 2–3 cm cuts between the ribs, a 3-D camera and fine instruments, without splitting the breastbone.",
   alternates: { canonical: "/keyhole-heart-surgery/" },
 };
 
@@ -16,34 +16,34 @@ const compare = [
 ];
 
 const tech = [
-  ["/images/robotic-surgery-system.webp", "Robotic surgical system in an operating theatre", "Robotic assistance", "The surgeon sits at a console and controls robotic arms that hold the instruments inside the chest. The system filters out hand tremor and scales movements down, so very fine stitches can be placed in a small space."],
+  ["/images/robotic-surgery-system.webp", "Robotic surgical system in an operating theatre", "The robot", "The surgeon sits at a console and controls the arms that hold the instruments inside the chest. The system filters out hand tremor and scales movements down, so very fine stitches can be placed in a small space."],
   ["/images/echocardiography.webp", "Echocardiography machine being used to scan the heart", "Imaging and TEE", "Transoesophageal echocardiography (TEE) during the operation lets the team check the repair in real time, before you leave the operating theatre. It is led by our specialist cardiac anaesthesiologist."],
-  ["/images/surgical-training.webp", "Surgical team training together", "Simulation and training", "Our dry-lab and wet-lab modules let surgeons and teams practise endoscopic and robotic techniques before using them on patients."],
+  ["/images/surgical-training.webp", "Surgical team training together", "Simulation and training", "Our dry-lab and wet-lab modules let surgeons and teams practise keyhole techniques before using them on patients."],
 ];
 
 export default function Page() {
   return (
     <>
-      <PageHero crumb="Keyhole heart surgery" eyebrow="Our approach" title="Robotic and endoscopic keyhole heart surgery" lead="One approach, two levels of technology. Both reach the heart through small openings between the ribs, so you heal faster with a smaller scar." image="/images/keyhole-surgery-team.webp" alt="Surgical team performing a minimally invasive heart operation" />
+      <PageHero crumb="Keyhole heart surgery" eyebrow="Our approach" title="Keyhole heart surgery" lead="We reach the heart through small cuts between the ribs, guided by a camera. The breastbone is not split, so there is no bone to heal and the scar is smaller." image="/images/keyhole-surgery-team.webp" alt="Surgical team performing a keyhole heart operation" />
 
       <section className="section">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="prose-hiyaa">
             <p className="eyebrow">What it is</p>
             <h2 className="h2 mb-6">Surgery without opening the chest</h2>
-            <p className="lead">In conventional heart surgery the breastbone is split so the surgeon can see and reach the heart. In keyhole surgery, also called minimally invasive cardiac surgery, the surgeon works through small openings between the ribs instead.</p>
-            <p className="text-mute">A high-definition camera passed through one opening shows the inside of the heart magnified on a screen. Long, slim instruments passed through the other openings do the repair. Patients are supported by the heart-lung machine during the operation, exactly as in open surgery.</p>
+            <p className="lead">In conventional heart surgery the breastbone is split so the surgeon can see and reach the heart. In keyhole surgery the surgeon works through small openings between the ribs instead.</p>
+            <p className="text-mute">A high-definition camera passed through one opening shows the inside of the heart magnified on a screen. Long, slim instruments passed through the other openings do the repair. Most patients are supported by the heart-lung machine during the operation, as in open surgery. Some bypass operations can be done while the heart is beating.</p>
           </div>
           <div className="grid gap-5">
             <div className="rounded-3xl bg-blush p-8">
-              <h3 className="h3">Endoscopic surgery</h3>
-              <p className="mt-3 text-mute">The surgeon holds the long instruments directly and operates while watching the 3-D camera view. This suits most valve repairs and replacements and closure of holes in the heart.</p>
+              <h3 className="h3">With a camera</h3>
+              <p className="mt-3 text-mute">The surgeon holds the long instruments directly and operates while watching the 3-D camera view. Doctors call this endoscopic surgery. It suits most valve repairs and replacements and closure of holes in the heart.</p>
             </div>
             <div className="rounded-3xl bg-brand p-8 text-white">
-              <h3 className="h3">Robotic-assisted surgery</h3>
-              <p className="mt-3 text-white/85">The instruments are held by robotic arms, controlled by the surgeon from a console beside the patient. It adds wrist-like movement and tremor-free precision for the most delicate work, such as totally endoscopic bypass.</p>
+              <h3 className="h3">With a camera and a robot</h3>
+              <p className="mt-3 text-white/85">A robot holds the instruments, and the surgeon controls it from a console close to the patient. Doctors call this robotic surgery. It helps with very fine work, such as keyhole bypass surgery. The robot never works on its own.</p>
             </div>
-            <p className="rounded-3xl border border-line p-6 font-display text-[19px] font-semibold">Every robotic heart operation is endoscopic, but not every endoscopic operation needs a robot. Your surgeon chooses the right level for your heart.</p>
+            <p className="rounded-3xl border border-line p-6 font-display text-[19px] font-semibold">Both are keyhole heart surgery. Your surgeon decides whether a robot would help in your operation.</p>
           </div>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function Page() {
         <div className="container-x grid gap-10 lg:grid-cols-2">
           <SectionHead light eyebrow="Is it right for me?" title="Suitability is decided case by case" />
           <div className="space-y-4 text-[17px] text-white/85">
-            <p>Keyhole surgery is suitable for many, but not all, patients. Previous chest surgery, the shape of your chest, the condition of your blood vessels and the type of repair you need all play a part.</p>
+            <p>Keyhole surgery is suitable for many, but not all, patients. It may not be safe if you have poor heart function, poor lung function or peripheral arterial disease (narrowed leg or groin arteries). Previous chest surgery, the shape of your chest and the type of repair you need also play a part.</p>
             <p>At your consultation Dr Sardar reviews your echo, CT or angiography and explains the options openly, including when conventional surgery or a catheter-based procedure would be the better choice.</p>
           </div>
         </div>

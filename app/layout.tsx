@@ -12,8 +12,8 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["600", "700", "
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Robotic & Endoscopic Heart Surgery in Kolkata | Hiyaa Heart Foundation", template: "%s | Hiyaa Heart Foundation" },
-  description: "Keyhole heart surgery through 2–3 cm incisions: robotic and endoscopic valve repair, bypass and ASD closure in Kolkata, led by cardiac surgeon Dr Sandip Sardar.",
+  title: { default: "Keyhole Heart Surgery in Kolkata | Hiyaa Heart Foundation", template: "%s | Hiyaa Heart Foundation" },
+  description: "Keyhole heart surgery (endoscopic and robotic) through 2–3 cm cuts: valve repair, bypass and ASD closure in Kolkata, led by cardiac surgeon Dr Sandip Sardar.",
   openGraph: { type: "website", siteName: site.name, locale: "en_IN", images: [{ url: "/images/hero-heart.webp", width: 2400, height: 1062 }] },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
